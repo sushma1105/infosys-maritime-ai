@@ -145,35 +145,36 @@ docker compose down
 
 ## 📸 6. Application Screenshots
 
-All screenshots are available in the [Milestone4/screenshots](Milestone4/screenshots/) directory.
+All screenshots are stored in the `screenshots/` directory.
 
 ### 6.1 Login Page
 
-![Login Page](Milestone4/screenshots/login.png.jpeg)
+![Login Page](screenshots/login.png.jpeg)
 
 ### 6.2 Teach Copilot – Knowledge Base Enhancement
 
-![Teach Copilot](Milestone4/screenshots/Teach_copilot.png.jpeg)
+![Teach Copilot](screenshots/Teach_copilot.png.jpeg)
 
 ### 6.3 AI Copilot – Freight Assistance
 
-![AI Copilot](Milestone4/screenshots/AI_copilot.png.jpeg)
+![AI Copilot](screenshots/AI_copilot.png.jpeg)
 
 ### 6.4 Tuned Copilot Answer
 
-![Tuned Copilot Answer](Milestone4/screenshots/Tuned_ans.png.jpeg)
+![Tuned Copilot Answer](screenshots/Tuned_ans.png.jpeg)
 
 ### 6.5 AI System Status
 
-![AI Status](Milestone4/screenshots/AI_status.png.jpeg)
+![AI Status](screenshots/AI_status.png.jpeg)
 
 ### 6.6 Hardware Mode
 
-![Hardware Mode](Milestone4/screenshots/Hardware_mode.png.jpeg)
+![Hardware Mode](screenshots/Hardware_mode.png.jpeg)
 
 ### 6.7 Docker Deployment
 
-![Docker Deployment](Milestone4/screenshots/docker.png.jpeg)
+![Docker Deployment](screenshots/docker.png.jpeg)
+
 
 
 ## 🏆 7. Milestone 4 – Implementation and Deliverables

@@ -1,98 +1,263 @@
-🚢 FreightQuote AI – Agentic AI for Maritime Freight Pricing and Route Optimization
+# 🚢 FreightQuote AI – Agentic AI for Maritime Freight Pricing and Route Optimization
 
-📌 Project Overview
+**An intelligent maritime logistics platform powered by Agentic AI, Machine Learning, and Predictive Analytics.**
+
+---
+
+## 📌 1. Project Overview
+
 FreightQuote AI is an Agentic AI-powered maritime logistics platform designed to improve freight pricing, shipping route optimization, vessel monitoring, and shipment management.
 
-The platform integrates multiple intelligent AI agents, machine learning models, predictive analytics, and real-time data processing to support smarter maritime logistics decisions.
+The platform integrates multiple intelligent AI agents, machine learning models, predictive analytics, and data processing to support smarter maritime logistics decisions.
 
-It provides an integrated solution for freight rate prediction, route planning, weather monitoring, customs compliance, risk assessment, and automated alerts.
+It provides an integrated solution for:
 
-🎯 Key Features
-Intelligent Freight Pricing: Predict freight costs and analyze pricing trends.
-Route Optimization: Identify efficient shipping routes and alternative routes.
-Vessel Tracking: Monitor vessel movements and shipment progress.
-Weather Monitoring: Analyze weather conditions and identify potential shipping risks.
-Customs Compliance: Verify shipping documentation and customs requirements.
-Agentic AI Copilot: Answer user queries and assist with logistics-related decisions.
-Digital Twin Simulation: Perform scenario-based analysis and evaluate operational risks.
-Automated Alerts: Generate notifications for important operational events.
-Reports and Analytics: Generate reports and analyze logistics performance.
+- Freight rate prediction
+- Shipping route optimization
+- Vessel tracking and shipment monitoring
+- Weather monitoring and risk assessment
+- Customs compliance
+- AI-powered logistics assistance
+- Digital twin simulation
+- Automated alerts
+- Reports and analytics
 
+The platform also features an intelligent AI Copilot that answers freight-related questions and improves its knowledge base through continuous question feeding and model tuning.
 
-🤖 Agentic AI Architecture
-The platform uses specialized AI agents to handle different operational tasks.
+## 🎯 2. Key Features
 
-Agent	Responsibility
-Route Agent	Shipping route optimization
-Weather Agent	Weather monitoring and risk assessment
-Pricing Agent	Freight price prediction
-Customs Agent	Customs documentation and compliance
-Margin Agent	Profit margin analysis
-Document Agent	Document and PDF report generation
-Alert Agent	Notifications and automated alerts
+| Feature | Description |
+|---|---|
+| 🚢 Intelligent Freight Pricing | Predicts freight costs and analyzes pricing trends. |
+| 🗺️ Route Optimization | Identifies efficient shipping routes and alternative routes. |
+| 📍 Vessel Tracking | Monitors vessel movements and shipment progress. |
+| 🌦️ Weather Monitoring | Analyzes weather conditions and shipping risks. |
+| 📑 Customs Compliance | Supports shipping documentation and customs requirements. |
+| 🤖 Agentic AI Copilot | Answers logistics-related queries and assists users. |
+| 🌐 Digital Twin Simulation | Performs scenario-based analysis and operational risk evaluation. |
+| 🔔 Automated Alerts | Generates notifications for important operational events. |
+| 📊 Reports and Analytics | Generates reports and analyzes logistics performance. |
 
+## 🤖 3. Agentic AI Architecture
 
-🛠️ Technologies Used
-Programming Language: Python
-Backend: FastAPI, Uvicorn
-Machine Learning: Scikit-learn
-AI Models: Qwen2.5, NLLB-200
-AI Framework: LangGraph
-Data Processing: Pandas, NumPy, SciPy
-Database: SQLite
-Visualization: Matplotlib, ECharts, Leaflet
-Deployment: Docker, Google Colab
-Other Libraries: Transformers, Sentence Transformers, ReportLab
+FreightQuote AI uses specialized AI agents to handle different maritime logistics operations.
 
-🐳 Docker Deployment
-The application was also containerized and executed using Docker.
+| Agent | Responsibility |
+|---|---|
+| Route Agent | Shipping route optimization |
+| Weather Agent | Weather monitoring and risk assessment |
+| Pricing Agent | Freight price prediction |
+| Customs Agent | Customs documentation and compliance |
+| Margin Agent | Profit margin analysis |
+| Document Agent | Document and PDF report generation |
+| Alert Agent | Notifications and automated alerts |
 
-Build Docker Image
-docker build -t freightquote-ai .
-Run Docker Container
-docker run -d -p 8000:8000 --name freightquote-ai freightquote-ai
-Verify Running Container
-docker ps
-Access the Application
+These agents work together to support intelligent decision-making and automate maritime logistics workflows.
+
+## 🛠️ 4. Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | FastAPI, Uvicorn |
+| Machine Learning | Scikit-learn |
+| AI Models | Qwen2.5, NLLB-200 |
+| AI Framework | LangGraph |
+| Data Processing | Pandas, NumPy, SciPy |
+| Database | SQLite |
+| Visualization | Matplotlib, ECharts, Leaflet |
+| Deployment | Docker, Google Colab |
+| Other Libraries | Transformers, Sentence Transformers, ReportLab |
+
+## 🐳 5. Docker Deployment
+
+The application is containerized using Docker to provide a consistent deployment environment.
+
+### Prerequisites
+
+- Python 3.10+
+- Docker Desktop or Docker Engine
+- Docker Compose
+- Git
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/sushma1105/infosys-maritime-ai.git
+
+cd infosys-maritime-ai
+```
+
+### Step 2: Navigate to Milestone 4
+
+```bash
+cd Milestone4
+```
+
+### Step 3: Configure Environment Variables
+
+```bash
+cp .env.example .env
+```
+
+Configure the required environment variables in your local `.env` file.
+
+**Important:** Never commit API keys, passwords, tokens, or other secrets to GitHub.
+
+### Step 4: Build and Run Using Docker Compose
+
+```bash
+docker compose up --build
+```
+
+To run in detached mode:
+
+```bash
+docker compose up --build -d
+```
+
+### Step 5: Verify Running Containers
+
+```bash
+docker compose ps
+```
+
+### Step 6: Access the Application
+
+Open your browser and visit:
+
 http://localhost:8000
 
-📸 Application Screenshots
-The following screenshots demonstrate the user interface and major functionalities of FreightQuote AI.
+### GPU Deployment (Optional)
 
-Add your screenshots inside a folder named screenshots in your GitHub repository.
+For compatible NVIDIA GPU environments:
 
-1. Login page
-Dashboard
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+```
 
-2. Teach copilot
-Freight Pricing
+### Stop the Application
 
-3. AI copilot
-Route Optimization
+```bash
+docker compose down
+```
 
-4. Tuned answer
-AI Copilot
+## 📸 6. Application Screenshots
 
-5. AI status
-Weather Monitoring
+All application screenshots are stored in:
 
-6. Hardware mode
-Vessel Tracking
+`Milestone4/screenshots/`
 
-7. Docker
-Reports and Analytics
+### 6.1 Login Page
 
-🚀 Project Outcome
+![FreightQuote AI Login Page](Milestone4/screenshots/login.png.jpeg)
+
+### 6.2 Teach Copilot – Knowledge Base Enhancement
+
+Demonstrates the process of adding previously unanswered questions to the Copilot knowledge base.
+
+![Teach Copilot](Milestone4/screenshots/Teach_copilot.png.jpeg)
+
+### 6.3 AI Copilot – Freight Assistance
+
+Demonstrates the AI-powered Copilot interface for answering maritime freight and logistics-related questions.
+
+![AI Copilot](Milestone4/screenshots/AI_copilot.png.jpeg)
+
+### 6.4 Tuned Copilot Answer
+
+Demonstrates the Copilot response after knowledge-base enhancement and tuning.
+
+![Tuned Answer](Milestone4/screenshots/Tuned_ans.png.jpeg)
+
+### 6.5 AI System Status
+
+Displays the AI system status and operational state.
+
+![AI Status](Milestone4/screenshots/AI_status.png.jpeg)
+
+### 6.6 Hardware Mode
+
+Demonstrates the application's hardware execution mode.
+
+![Hardware Mode](Milestone4/screenshots/Hardware_mode.png.jpeg)
+
+### 6.7 Docker Deployment
+
+Demonstrates the application running through Docker deployment.
+
+![Docker Deployment](Milestone4/screenshots/docker.png.jpeg)
+
+## 🏆 7. Milestone 4 – Implementation and Deliverables
+
+Milestone 4 focuses on improving application stability, AI Copilot knowledge coverage, response accuracy, and containerized deployment.
+
+### Key Deliverables
+
+- Docker-based application deployment.
+- Docker Compose configuration for standard deployment.
+- GPU-enabled Docker Compose configuration.
+- Environment configuration using `.env.example`.
+- Expanded Copilot knowledge base containing 200+ freight-related questions.
+- Improved Copilot responses through knowledge-base enhancement and tuning.
+- AI system status monitoring.
+- Hardware mode verification.
+- Freight inquiry assistance with citations.
+- Before-and-after Copilot performance evaluation.
+- Project documentation and presentation.
+
+### Required Submission Files
+
+The `Milestone4/` directory contains the following deliverables:
+
+| File | Description |
+|---|---|
+| `Dockerfile` | Docker image configuration |
+| `docker-compose.yml` | Standard Docker deployment |
+| `docker-compose.gpu.yml` | GPU-enabled deployment configuration |
+| `entrypoint.sh` | Container startup script |
+| `.env.example` | Example environment configuration |
+| `requirements.txt` | Python dependencies |
+| `README.md` | Project documentation |
+| `taught_questions.csv` | Copilot question dataset |
+| `.pptx` | Editable project presentation |
+| `.pdf` | PDF version of the presentation |
+
+### Evaluation Criteria
+
+1. Successful and stable Docker deployment.
+2. At least 200 questions incorporated into the Copilot knowledge base.
+3. Copilot answer quality before and after tuning.
+4. AI status and hardware mode verification.
+5. Project presentation within the 8-slide limit.
+6. Individual understanding and explanation of the implemented code.
+
+## 🚀 8. Project Outcome
+
 FreightQuote AI demonstrates the integration of Agentic AI, Machine Learning, and modern backend technologies to address challenges in maritime logistics.
 
-The platform aims to simplify freight pricing, improve shipping route decisions, enhance operational visibility, and support intelligent logistics management through automated AI-powered assistance.
+The project aims to:
 
-👥 Project Collaborators
-The project was developed collaboratively, with each team member contributing to different modules, integrations, and functionalities.
+- Simplify freight pricing and cost estimation.
+- Improve shipping route planning.
+- Enhance vessel and shipment visibility.
+- Support weather and operational risk assessment.
+- Improve logistics-related question answering through an AI-powered Copilot.
+- Automate important maritime logistics workflows using specialized AI agents.
 
-S.No	Collaborator Name	Role / Responsibility
-1	Gollapelli Harika  System integration, and bringing Milestone 4 to its final stage.
-2	Chetana Kulkarni	Identifying 200+ questions that the Copilot could not initially answer, followed by incorporating them into its knowledge base.
-3	Yesaswi Sushma Peela	User Interface (UI) design and development.
-4	Sneha Tripathi	Model fine-tuning and performance improvement.
-5	Alisetti Ranga Triveni	Project presentation (PPT) preparation
+The platform demonstrates how intelligent agents and predictive analytics can contribute to more efficient and data-driven maritime logistics operations.
+
+## 👥 9. Project Collaborators
+
+The project was developed collaboratively, with each team member contributing to different modules and project deliverables.
+
+| S.No. | Collaborator Name | Role / Responsibility |
+|---|---|---|
+| 1 | Gollapelli Harika | System integration and bringing Milestone 4 to its final stage |
+| 2 | Chetana Kulkarni | Identifying 200+ unanswered Copilot questions and incorporating them into the knowledge base |
+| 3 | Yesaswi Sushma Peela | User Interface (UI) design and development |
+| 4 | Sneha Tripathi | Model fine-tuning and performance improvement |
+| 5 | Alisetti Ranga Triveni | Project presentation (PPT) preparation |
+
+
+**🚢 FreightQuote AI – Making Maritime Logistics Smarter with Agentic AI.**

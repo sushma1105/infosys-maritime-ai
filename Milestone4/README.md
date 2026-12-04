@@ -142,51 +142,39 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
 docker compose down
 ```
 
+
 ## 📸 6. Application Screenshots
 
-All application screenshots are stored in:
-
-`Milestone4/screenshots/`
+All screenshots are available in the [Milestone4/screenshots](Milestone4/screenshots/) directory.
 
 ### 6.1 Login Page
 
-![FreightQuote AI Login Page](Milestone4/screenshots/login.png.jpeg)
+![Login Page](Milestone4/screenshots/login.png.jpeg)
 
 ### 6.2 Teach Copilot – Knowledge Base Enhancement
-
-Demonstrates the process of adding previously unanswered questions to the Copilot knowledge base.
 
 ![Teach Copilot](Milestone4/screenshots/Teach_copilot.png.jpeg)
 
 ### 6.3 AI Copilot – Freight Assistance
 
-Demonstrates the AI-powered Copilot interface for answering maritime freight and logistics-related questions.
-
 ![AI Copilot](Milestone4/screenshots/AI_copilot.png.jpeg)
 
 ### 6.4 Tuned Copilot Answer
 
-Demonstrates the Copilot response after knowledge-base enhancement and tuning.
-
-![Tuned Answer](Milestone4/screenshots/Tuned_ans.png.jpeg)
+![Tuned Copilot Answer](Milestone4/screenshots/Tuned_ans.png.jpeg)
 
 ### 6.5 AI System Status
-
-Displays the AI system status and operational state.
 
 ![AI Status](Milestone4/screenshots/AI_status.png.jpeg)
 
 ### 6.6 Hardware Mode
 
-Demonstrates the application's hardware execution mode.
-
 ![Hardware Mode](Milestone4/screenshots/Hardware_mode.png.jpeg)
 
 ### 6.7 Docker Deployment
 
-Demonstrates the application running through Docker deployment.
-
 ![Docker Deployment](Milestone4/screenshots/docker.png.jpeg)
+
 
 ## 🏆 7. Milestone 4 – Implementation and Deliverables
 

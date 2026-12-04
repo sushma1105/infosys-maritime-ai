@@ -1,4 +1,5 @@
 🚢 FreightQuote AI – Agentic AI for Maritime Freight Pricing and Route Optimization
+
 📌 Project Overview
 FreightQuote AI is an Agentic AI-powered maritime logistics platform designed to improve freight pricing, shipping route optimization, vessel monitoring, and shipment management.
 
@@ -16,6 +17,8 @@ Agentic AI Copilot: Answer user queries and assist with logistics-related decisi
 Digital Twin Simulation: Perform scenario-based analysis and evaluate operational risks.
 Automated Alerts: Generate notifications for important operational events.
 Reports and Analytics: Generate reports and analyze logistics performance.
+
+
 🤖 Agentic AI Architecture
 The platform uses specialized AI agents to handle different operational tasks.
 
@@ -27,6 +30,8 @@ Customs Agent	Customs documentation and compliance
 Margin Agent	Profit margin analysis
 Document Agent	Document and PDF report generation
 Alert Agent	Notifications and automated alerts
+
+
 🛠️ Technologies Used
 Programming Language: Python
 Backend: FastAPI, Uvicorn
@@ -38,6 +43,7 @@ Database: SQLite
 Visualization: Matplotlib, ECharts, Leaflet
 Deployment: Docker, Google Colab
 Other Libraries: Transformers, Sentence Transformers, ReportLab
+
 🐳 Docker Deployment
 The application was also containerized and executed using Docker.
 
@@ -49,6 +55,7 @@ Verify Running Container
 docker ps
 Access the Application
 http://localhost:8000
+
 📸 Application Screenshots
 The following screenshots demonstrate the user interface and major functionalities of FreightQuote AI.
 

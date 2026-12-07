@@ -1,0 +1,19 @@
+# GPU override: gives the container an NVIDIA GPU so the app can run FULL (12 GB+) or LITE-GPU (4-8 GB, 4-bit).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+#
+# Needs on the host: an NVIDIA driver and the NVIDIA Container Toolkit
+#   https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+# Check it with:  docker run --rm --gpus all ubuntu nvidia-smi
+# Choose another card with GPU_ID=1 in .env (the app uses the first GPU it is given).
+services:
+  app:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${GPU_ID:-0}"]
+              capabilities: [gpu]
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility

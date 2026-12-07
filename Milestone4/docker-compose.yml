@@ -1,0 +1,83 @@
+# FreightQuote AI: web app + SQLite database + RAG knowledge store + AI models, started together.
+#
+#   CPU / any machine :  docker compose up --build
+#   NVIDIA GPU        :  docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+#                        (or put COMPOSE_FILE=docker-compose.yml:docker-compose.gpu.yml in .env, then plain `docker compose up`)
+#
+# The AI mode (FULL / LITE / OFF) is chosen automatically at start-up from the hardware the container sees;
+# force one with AI_MODE in .env. Open http://localhost:8000  (demo admin: admin@infosys.com / Admin@123 while DEMO_MODE=1).
+#
+# What "unison" means here: the notebook's app is one Python service. The FastAPI server loads the models in background
+# threads, spawns the worker (simulator, agents, daily digest) itself, and uses SQLite for the database and for the RAG chunk
+# + embedding store. So one container plus two volumes is the whole system; there is no separate database or vector-DB service.
+name: freightquote
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        TORCH_INDEX: ${TORCH_INDEX:-https://download.pytorch.org/whl/cu124}
+        INSTALL_PROPHET: ${INSTALL_PROPHET:-0}
+    image: freightquote-ai:latest
+    container_name: freightquote-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - fq_data:/data          # database (users, tickets, chats), RAG chunks + embeddings, translation cache, JWT secret
+      - hf_cache:/models       # downloaded Qwen2.5 / NLLB-200 / embedder weights: downloaded once, reused on every start
+      - ${KB_DIR:-./kb}:/kb:ro # optional: output of your RAG builder (synthetic_kb/all_chunks.jsonl). Empty is fine.
+    shm_size: "1gb"
+    # mem_limit: 14g           # uncomment to cap RAM; the AI mode detection reads this limit (LITE-CPU needs ~16 GB)
+    environment:
+      # ---- AI mode
+      AI_MODE: ${AI_MODE:-auto}
+      AI_FULL_MIN_VRAM_GB: ${AI_FULL_MIN_VRAM_GB:-11.5}
+      AI_7B_MIN_VRAM_GB: ${AI_7B_MIN_VRAM_GB:-22}
+      AI_LITE_MIN_VRAM_GB: ${AI_LITE_MIN_VRAM_GB:-3.8}
+      AI_CPU_MIN_RAM_GB: ${AI_CPU_MIN_RAM_GB:-15}
+      AI_CPU_MIN_CORES: ${AI_CPU_MIN_CORES:-4}
+      AI_CPU_MIN_TOK_S: ${AI_CPU_MIN_TOK_S:-2.0}
+      LLM_MODEL: ${LLM_MODEL:-}
+      NLLB_MODEL: ${NLLB_MODEL:-facebook/nllb-200-distilled-600M}
+      LLM_THREADS: ${LLM_THREADS:-}
+      TRANSLATION_ON_CPU: ${TRANSLATION_ON_CPU:-0}
+      EMBED_IN_OFF: ${EMBED_IN_OFF:-1}
+      HF_TOKEN: ${HF_TOKEN:-}
+      # ---- app
+      APP_KIND: Freight
+      DEMO_MODE: ${DEMO_MODE:-1}
+      ADMIN_EMAIL_ID: ${ADMIN_EMAIL_ID:-admin@infosys.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      INGEST_KEY: ${INGEST_KEY:-}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      PUBLIC_DOCS: ${PUBLIC_DOCS:-0}
+      RATE_LIMIT_OFF: ${RATE_LIMIT_OFF:-0}
+      LIVE_TICK_SEC: ${LIVE_TICK_SEC:-5}
+      LIVE_CYCLE_SEC: ${LIVE_CYCLE_SEC:-60}
+      FEED_SEC: ${FEED_SEC:-60}
+      DIGEST_EVERY_H: ${DIGEST_EVERY_H:-24}
+      LOG_LEVEL: ${LOG_LEVEL:-warning}
+      KB_DRIVE_DIR: /kb
+      # ---- optional alert channels (blank = off)
+      EMAIL_ID: ${EMAIL_ID:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      TEAMS_WEBHOOK_URL: ${TEAMS_WEBHOOK_URL:-}
+      TWILIO_SID: ${TWILIO_SID:-}
+      TWILIO_TOKEN: ${TWILIO_TOKEN:-}
+      TWILIO_FROM: ${TWILIO_FROM:-}
+      ALERT_SMS_TO: ${ALERT_SMS_TO:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=6)"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 120s       # /api/health answers as soon as the server is up; models keep loading in the background
+
+volumes:
+  fq_data:
+  hf_cache:

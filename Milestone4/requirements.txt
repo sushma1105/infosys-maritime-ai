@@ -1,0 +1,44 @@
+# FreightQuote AI: Python dependencies.
+# NOTE: torch is installed first by the Dockerfile from the PyTorch index that matches the build (CUDA or CPU).
+# The line below only documents the requirement and lets `pip install -r requirements.txt` work on a dev machine.
+# Ranges are used because the notebook ran unpinned; after your first good build run
+#   docker compose run --rm app pip freeze > requirements.lock
+# and pin from that file for fully reproducible builds.
+
+# ---- web app
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+requests>=2.31
+pyjwt>=2.8
+dnspython>=2.6
+
+# ---- data, analytics, forecasting
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+joblib>=1.3
+matplotlib>=3.8
+langgraph>=0.2
+langdetect>=1.0.9
+vaderSentiment>=3.3.2
+
+# ---- documents / reports
+pdfplumber>=0.11
+reportlab>=4.1
+
+# ---- AI models (Qwen2.5 LLM, NLLB-200 translation, RAG embedder + reranker)
+torch>=2.3,<3
+transformers>=4.44,<5
+accelerate>=0.33
+bitsandbytes>=0.43; platform_machine == "x86_64"      # NF4 4-bit on NVIDIA GPUs (LITE-GPU); no CPU/ARM wheel needed
+sentence-transformers>=3.0,<6
+sentencepiece>=0.2
+huggingface_hub>=0.24,<1.0
+hf_transfer>=0.1.6
+llama-cpp-python>=0.3.0                                # GGUF Q4 on CPU (LITE-CPU); Dockerfile pulls a prebuilt CPU wheel when one exists
+
+# prophet is optional (heavy); the app falls back to a trend forecast without it.
+# Build with:  docker compose build --build-arg INSTALL_PROPHET=1

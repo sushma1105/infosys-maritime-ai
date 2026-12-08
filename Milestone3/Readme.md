@@ -144,7 +144,7 @@ Customer data isolation restricts customers to their own quotation records. Rest
 - Colab Secrets for optional integrations and credentials.
 
 ### Steps
-1. Open `FreightQuote_AI_Milestone3_Final_Colab.ipynb` in Google Colab.
+1. Open `FreightQuote_AI_Milestone3.ipynb` in Google Colab.
 2. Select **Runtime → Change runtime type → T4 GPU**.
 3. Run the notebook cells in order and grant Google Drive access when prompted.
 4. Complete the knowledge-base build if it has not already been generated. If the knowledge-base files are already available in Drive and unchanged, proceed to the application section as described in the notebook.

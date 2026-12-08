@@ -192,7 +192,7 @@ Two checks did not pass in the recorded run: one in-app RAG question returned �
 
 ```text
 Milestone3/
-├── FreightQuote_AI_Milestone3_Final_Colab.ipynb
+├── FreightQuote_AI_Milestone3.ipynb
 ├── README.md
 ├── taught_questions.csv
 └── screenshots/

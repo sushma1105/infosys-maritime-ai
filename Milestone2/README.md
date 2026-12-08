@@ -156,10 +156,6 @@ The Copilot should retrieve answers using actual database queries rather than ge
 
 ## 8. Screenshots
 
-## 8. Screenshots
-
-## 8. Screenshots
-
 The following screenshots showcase the application's interface and key functionalities.
 
 ### 8.1 Login Page
